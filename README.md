@@ -36,4 +36,5 @@ The main objective is to understand how to deploy, manage, and scale application
 
 1. Clone :
 ```bash
-git clone https://github.com/TheEternalice/Inception_Of_Things.git```
+git clone https://github.com/TheEternalice/Inception_Of_Things.git
+```
