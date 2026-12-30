@@ -35,4 +35,5 @@ The main objective is to understand how to deploy, manage, and scale application
 ### Installation
 
 1. Clone :
-```git clone https://github.com/TheEternalice/Inception_Of_Things.git```
+```bash
+git clone https://github.com/TheEternalice/Inception_Of_Things.git```
