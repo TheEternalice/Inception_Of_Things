@@ -1,45 +1,46 @@
 # the 2 below is the configuration version, 2 is the latest one
 Vagrant.configure(2) do |config|
         # maybe here I will need more config.vm.base options
-        config.vm.post up "This is a test message that should be displayed when doing vagrant up in the p1 folder"
+        # config.vm.post up "This is a test message that should be displayed when doing vagrant up in the p1 folder"
         # downloaded locally on the main VM because public registry is deprecated from 31.12.26 
         # and there is no clear replacement yet
-        config.vm.box = bento/debian-13
-        config.vm.box architecture = amd64
+        config.vm.box = "bento/debian-13"
+        config.vm.box_architecture = "amd64"
         # because we only have the box downlaoded locally so there is no automatic update available
-        config.vm.box_check_update = false 
+        config.vm.box_check_update = false
+        config.ssh.insert_key = true
         # no config.vm.synced_folder line because we use the default vagrant folder
         # this is needed for the K3S config files since they will not be automatically copied by vagrant like
         #the provisionning script
         # this is the 1st VM aka the Server
-        config.vm.define "aubertraS" do |control|
+        config.vm.define "aubertraS" do |server|
                 # hostname is the VM name inside linux
-                control.vm.hostname = "aubertraS"
+                server.vm.hostname = "aubertraS"
                 # creates a private network to allow host access to the VM + ip to find it
-                control.vm.network "private_network", ip: "192.168.56.110"
+                server.vm.network "private_network", ip: "192.168.56.110"
                 # virtual box must be installed on the host
-                control.vm.provider "virtualbox" do |vb|
+                server.vm.provider "virtualbox" do |vb|
                     # name is the name inside virtualbox, could be different from hostname here subject allows the same
                     vb.name = "aubertraS"
                     # gui is false by default so we do not need that BUT should be turned to true if we need 
                     # a graphic environement rather than being in headless, for instance if we want to display
                     # a website / app / something in a browser
                     vb.gui = false
-                    vb.memory = "1024"
+                    vb.memory = 1024
                     vb.cpus = 1
                 end
-                control.vm.provision "shell", path: "~/Iot/p1/scripts/server_provisioning"
+                server.vm.provision "shell", path: "~/Inception_Of_Things/p1/scripts/server_provisioning.sh"
         end
         # this is the 2nd Vm aka the ServerWorker
-        config.vm.define "aubertraSW" do |control|
-                control.vm.hostname = "aubertraSW"
-                control.vm.network "private_network", ip: "192.168.56.111"
-                control.vm.provider "virtualbox" do |vb|
+        config.vm.define "aubertraSW" do |worker|
+                worker.vm.hostname = "aubertraSW"
+                worker.vm.network "private_network", ip: "192.168.56.111"
+                worker.vm.provider "virtualbox" do |vb|
                     vb.name = "aubertraSW"
                     vb.gui = false # not sure if we want the GUi of virtual box to launch when booting the machine
-                    vb.memory = "1024"
+                    vb.memory = 1024
                     vb.cpus = 1
                 end
-                control.vm.provision "shell", path: "~/Iot/p1/scripts/server_worker_provisioning"
+                worker.vm.provision "shell", path: "~/Inception_Of_Things/p1/scripts/server_worker_provisioning.sh"
     end
 end
