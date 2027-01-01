@@ -13,6 +13,10 @@ until [ -s /vagrant/.k3s-token ]; do
     sleep 2
 done
 
+mkdir -p /etc/rancher/k3s
+
+cp ~/Inception_Of_Things/p1/confs/worker-config.yaml /etc/rancher/k3s/config.yaml
+
 K3S_TOKEN=$(cat /vagrant/.k3s-token)
 
 echo "Installing K3s Agent..."

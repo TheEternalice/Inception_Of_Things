@@ -1,0 +1,5 @@
+server: https://192.168.56.110:6443
+
+node-name: aubertraSW
+
+node-ip: 192.168.56.111
